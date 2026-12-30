@@ -3,8 +3,10 @@ package BTT3;
 import java.time.Year;
 import java.util.Scanner;
 
-public class BTT3 {
-    public static void main(String[] args) {
+public class BTT3
+{
+    public static void main(String[] args)
+    {
         Scanner sc = new Scanner(System.in);
         int namHienTai = Year.now().getValue();
 
@@ -37,7 +39,8 @@ public class BTT3 {
         int loaiSach = sc.nextInt();
 
         String tenLoaiSach;
-        switch (loaiSach) {
+        switch (loaiSach)
+        {
             case 1:
                 tenLoaiSach = "Sach giao khoa";
                 break;
@@ -71,17 +74,21 @@ public class BTT3 {
         boolean soLuongHopLe = soLuong >= 0;
         boolean namHopLe = namXuatBan > 0 && namXuatBan <= namHienTai;
 
-        if (!giaHopLe) {
+        if (!giaHopLe)
+        {
             System.out.println("[!] Don gia khong hop le (phai > 0).");
         }
-        if (!soLuongHopLe) {
+        if (!soLuongHopLe)
+        {
             System.out.println("[!] So luong khong hop le (phai >= 0).");
         }
-        if (!namHopLe) {
+        if (!namHopLe)
+        {
             System.out.println("[!] Nam xuat ban khong hop le (phai tu 1 den " + namHienTai + ").");
         }
 
-        if (giaHopLe && soLuongHopLe && namHopLe) {
+        if (giaHopLe && soLuongHopLe && namHopLe)
+        {
             System.out.println("[OK] Thong tin sach hop le.");
 
             // Tinh tien (Tuan 3 - Bai 2, 3, 4)
@@ -96,30 +103,46 @@ public class BTT3 {
 
             // Bai 2 (Tuan 4): Phan loai gia
             String phanLoaiGia;
-            if (donGia < 50000) {
+            if (donGia < 50000)
+            {
                 phanLoaiGia = "Sach gia thap";
-            } else if (donGia <= 100000) {
+            }
+            else if (donGia <= 100000)
+            {
                 phanLoaiGia = "Sach gia trung binh";
-            } else if (donGia <= 200000) {
+            }
+            else if (donGia <= 200000)
+            {
                 phanLoaiGia = "Sach gia cao";
-            } else {
+            }
+            else
+            {
                 phanLoaiGia = "Sach gia dac biet";
             }
             System.out.println("Phan loai gia: " + phanLoaiGia);
 
             // Bai 3 (Tuan 4): Phan loai ton kho
             String phanLoaiTonKho;
-            if (soLuong == 0) {
+            if (soLuong == 0)
+            {
                 phanLoaiTonKho = "Het sach";
-            } else if (soLuong <= 5) {
+            }
+            else if (soLuong <= 5)
+            {
                 phanLoaiTonKho = "Sap het";
-            } else if (soLuong <= 20) {
+            }
+            else if (soLuong <= 20)
+            {
                 phanLoaiTonKho = "Con it";
-            } else {
+            }
+            else
+            {
                 phanLoaiTonKho = "Con nhieu";
             }
             System.out.println("Phan loai ton kho: " + phanLoaiTonKho);
-        } else {
+        }
+        else
+        {
             System.out.println("=> Khong the tinh tien va phan loai vi du lieu khong hop le.");
         }
     }
