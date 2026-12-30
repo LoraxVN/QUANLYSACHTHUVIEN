@@ -5,8 +5,8 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
-public class Sach
-{
+// Tuần 10 - Yêu cầu 2: Lớp trừu tượng Sach hiện thực interface IThanhtien
+public abstract class Sach implements IThanhtien {
     public static final DateTimeFormatter DINH_DANG_NGAY = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
     private String maSach;
@@ -15,12 +15,10 @@ public class Sach
     private int soLuong;
     private String nhaXuatBan;
 
-    public Sach()
-    {
+    public Sach() {
     }
 
-    public Sach(String maSach, LocalDate ngayNhap, double donGia, int soLuong, String nhaXuatBan)
-    {
+    public Sach(String maSach, LocalDate ngayNhap, double donGia, int soLuong, String nhaXuatBan) {
         this.maSach = maSach;
         this.ngayNhap = ngayNhap;
         setDonGia(donGia);
@@ -28,119 +26,90 @@ public class Sach
         this.nhaXuatBan = nhaXuatBan;
     }
 
-    public String getMaSach()
-    {
+    public String getMaSach() {
         return maSach;
     }
 
-    public void setMaSach(String maSach)
-    {
+    public void setMaSach(String maSach) {
         this.maSach = maSach;
     }
 
-    public LocalDate getNgayNhap()
-    {
+    public LocalDate getNgayNhap() {
         return ngayNhap;
     }
 
-    public void setNgayNhap(LocalDate ngayNhap)
-    {
+    public void setNgayNhap(LocalDate ngayNhap) {
         this.ngayNhap = ngayNhap;
     }
 
-    public double getDonGia()
-    {
+    public double getDonGia() {
         return donGia;
     }
 
-    public void setDonGia(double donGia)
-    {
-        if (donGia > 0)
-        {
+    public void setDonGia(double donGia) {
+        if (donGia > 0) {
             this.donGia = donGia;
-        }
-        else
-        {
+        } else {
             System.out.println("[!] Đơn giá phải lớn hơn 0.");
         }
     }
 
-    public int getSoLuong()
-    {
+    public int getSoLuong() {
         return soLuong;
     }
 
-    public void setSoLuong(int soLuong)
-    {
-        if (soLuong >= 0)
-        {
+    public void setSoLuong(int soLuong) {
+        if (soLuong >= 0) {
             this.soLuong = soLuong;
-        }
-        else
-        {
+        } else {
             System.out.println("[!] Số lượng không được âm.");
         }
     }
 
-    public String getNhaXuatBan()
-    {
+    public String getNhaXuatBan() {
         return nhaXuatBan;
     }
 
-    public void setNhaXuatBan(String nhaXuatBan)
-    {
+    public void setNhaXuatBan(String nhaXuatBan) {
         this.nhaXuatBan = nhaXuatBan;
     }
 
-    public double tinhThanhTien()
-    {
-        return soLuong * donGia;
-    }
+    @Override
+    public abstract double tinhThanhTien();
 
-    public void nhap(Scanner sc)
-    {
+    public void nhap(Scanner sc) {
         System.out.print("Nhập mã sách: ");
         this.maSach = sc.nextLine();
 
-        while (true)
-        {
+        while (true) {
             System.out.print("Nhập ngày nhập (dd/MM/yyyy): ");
             String ngayStr = sc.nextLine();
-            try
-            {
+            try {
                 this.ngayNhap = LocalDate.parse(ngayStr, DINH_DANG_NGAY);
                 break;
-            }
-            catch (DateTimeParseException e)
-            {
+            } catch (DateTimeParseException e) {
                 System.out.println("[!] Sai định dạng ngày. Vui lòng nhập theo dạng dd/MM/yyyy (vd: 20/11/2026).");
             }
         }
 
         double gia;
-        do
-        {
+        do {
             System.out.print("Nhập đơn giá (> 0): ");
             gia = sc.nextDouble();
-            if (gia <= 0)
-            {
+            if (gia <= 0) {
                 System.out.println("[!] Đơn giá phải lớn hơn 0.");
             }
-        }
-        while (gia <= 0);
+        } while (gia <= 0);
         this.donGia = gia;
 
         int sl;
-        do
-        {
+        do {
             System.out.print("Nhập số lượng (>= 0): ");
             sl = sc.nextInt();
-            if (sl < 0)
-            {
+            if (sl < 0) {
                 System.out.println("[!] Số lượng không được âm.");
             }
-        }
-        while (sl < 0);
+        } while (sl < 0);
         this.soLuong = sl;
         sc.nextLine(); // Tránh trôi lệnh
 
@@ -149,8 +118,7 @@ public class Sach
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         String ngayStr = (ngayNhap != null) ? ngayNhap.format(DINH_DANG_NGAY) : "N/A";
         return String.format("Mã: %-8s | Ngày nhập: %-10s | Đơn giá: %,10.0f | SL: %-4d | NXB: %-15s",
                 maSach, ngayStr, donGia, soLuong, nhaXuatBan);
